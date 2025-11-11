@@ -1,0 +1,57 @@
+@startuml
+interface Observer_Pattern.Observer {
+~ void update(float)
+}
+
+interface Observer_Pattern.Subject {
+~ void attach(Observer)
+~ void detach(Observer)
+~ void notifyObservers()
+}
+
+class Observer_Pattern.WeatherStationIn {
+- float temperature
+- List<Observer> observerList
++ void setTemperature(float)
++ void attach(Observer)
++ void detach(Observer)
++ void notifyObservers()
+}
+
+
+class Observer_Pattern.DisplayDeviceIn {
+~ String name
++ void update(float)
+}
+
+
+class Observer_Pattern.MobileDevice {
++ void update(float)
+}
+
+class Observer_Pattern.ObserverPattern {
++ {static} void main(String[])
+}
+
+class Observer_Pattern.DisplayDevice {
++ void showTemperature(float)
+}
+
+class Observer_Pattern.WeatherStation {
+- float temperature
+- DisplayDevice display
++ void setTemperature(float)
++ void notifyDevice()
+}
+
+
+class Observer_Pattern.WithoutObserverPattern {
+~ {static} void main(String[])
+}
+
+
+
+Observer_Pattern.Subject <|.. Observer_Pattern.WeatherStationIn
+Observer_Pattern.Observer <|.. Observer_Pattern.DisplayDeviceIn
+Observer_Pattern.Observer <|.. Observer_Pattern.MobileDevice
+@enduml
