@@ -1,0 +1,33 @@
+@startuml
+class EditorMemento {
+  - String content
+  + String getContent()
+}
+
+class Caretaker {
+  - Stack<EditorMemento> history
+  + void saveState(TextEditor)
+  + void undo(TextEditor)
+}
+
+class TextEditor {
+  - String content
+  + void write(String)
+  + EditorMemento save()
+  + void restore(EditorMemento)
+  + String getContent()
+}
+
+class TextEditorMain {
+  + {static} void main(String[])
+}
+
+' ----- Relationships -----
+
+TextEditor "1" --> "1" EditorMemento : creates / restores
+Caretaker "1" --> "*" EditorMemento : stores
+Caretaker --> TextEditor : calls methods
+TextEditorMain --> TextEditor
+TextEditorMain --> Caretaker
+
+@enduml
