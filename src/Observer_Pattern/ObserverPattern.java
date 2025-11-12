@@ -1,96 +1,90 @@
 package Observer_Pattern;
 
-
-//package org.prateek.BehaviouralPatterns.ObserverPattern;
-
 import java.util.ArrayList;
 import java.util.List;
 
-//Observer Interface
+//Observer interface
 interface Observer{
-    void update(float temp);
+     void update(float temperature);
 }
 
-//Subject Interface
-interface Subject{
-    void attach(Observer obs);
-    void detach(Observer obs);
+// Subject Interface
+interface Subject {
+    void registerObserver(Observer o);
+    void removeObserver(Observer o);
     void notifyObservers();
 }
 
+// WeatherStation concrete class for the Subject
 
-// Weather Station
-class WeatherStationIn implements Subject{
+class WeatherStation implements Subject {
     private float temperature;
-    private List<Observer> observerList;
-
-    public WeatherStationIn(){
-        observerList = new ArrayList<>(); //Empty
+    private List<Observer> observersList;
+    WeatherStation(){
+        observersList = new ArrayList<>();
+    }
+    @Override
+    public void registerObserver(Observer observer) {
+        observersList.add(observer);
     }
 
-    public void setTemperature(float temperature){
+    @Override
+    public void removeObserver(Observer o) {
+        observersList.remove(o);
+    }
+    @Override
+    public void notifyObservers() {
+        for (Observer observer : observersList) {
+            observer.update(temperature); // runtime polymorphism
+        }
+
+    }
+
+    public void setTemperature(float temperature) {
         this.temperature = temperature;
         notifyObservers();
     }
 
-    @Override
-    public void attach(Observer obs) {
-        observerList.add(obs);
-    }
-
-    @Override
-    public void detach(Observer obs) {
-        observerList.remove(obs);
-    }
-
-    @Override
-    public void notifyObservers() {
-        for(Observer obs:observerList){
-            obs.update(temperature); //Run Time Polymorphism
-        }
-    }
 }
 
+class DisplayOnDevice implements Observer {
+    @Override
+    public void update(float temperature) {
+        System.out.println("Display On Device" + temperature);
 
-class DisplayDeviceIn implements Observer{
-    String name;
-    public DisplayDeviceIn(String deviceName){
-        this.name = deviceName;
-    }
-    @Override
-    public void update(float temp) {
-        System.out.println("Temp on " + name +" device is "+temp);
     }
 }
-class MobileDevice implements Observer{
+class MobileDevice implements Observer {
     @Override
-    public void update(float temp) {
-        System.out.println("Temp on mobile is "+temp);
+    public void update(float temperature) {
+        System.out.println("Mobile Device " + temperature);
     }
+
 }
+
 
 
 public class ObserverPattern {
-    public static void main(String[] args) {
-        //Create a Publisher
-        WeatherStationIn weatherStationIn = new WeatherStationIn();
+    static void main() {
+        // created a publisher
+        WeatherStation weather = new WeatherStation();
 
-        //Create subscribers
-        DisplayDeviceIn device = new DisplayDeviceIn("SamsungLCD");
-        MobileDevice mobileDevice = new MobileDevice();
+        //create subscribers
+        DisplayOnDevice display = new DisplayOnDevice();
+        MobileDevice mobile = new MobileDevice();
 
-        //Attach
-        weatherStationIn.attach(device);
-        weatherStationIn.attach(mobileDevice);
+        //attach devices
+        weather.registerObserver(display);
+        weather.registerObserver(mobile);
 
-        //Set Temp
-        weatherStationIn.setTemperature(25);
+        //Set temp
+        weather.setTemperature(25);
 
-        //Detach
-        weatherStationIn.detach(mobileDevice);
+        // notify them all
 
-        weatherStationIn.setTemperature(26);
+
+
+
 
     }
 }
-

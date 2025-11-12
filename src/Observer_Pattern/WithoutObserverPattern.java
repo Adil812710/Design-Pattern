@@ -7,10 +7,10 @@ class DisplayDevice{
     }
 }
 
-class WeatherStation{
+class WeatherStation1{
     private float temperature;
     private DisplayDevice display;
-    public WeatherStation( DisplayDevice display){
+    public WeatherStation1( DisplayDevice display){
         this.display = display;
     }
     public void setTemperature(float temperature){
@@ -26,7 +26,7 @@ class WeatherStation{
 public class WithoutObserverPattern {
     static void main(String[] args) {
         DisplayDevice display = new DisplayDevice();
-        WeatherStation weather = new WeatherStation(display);
+        WeatherStation1 weather = new WeatherStation1(display);
         weather.setTemperature(25);
         weather.notifyDevice();
 
